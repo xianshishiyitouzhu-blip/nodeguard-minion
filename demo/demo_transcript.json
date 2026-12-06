@@ -1,0 +1,210 @@
+{
+  "phase1_repair_allow": {
+    "request_id": "demo-phase1-repair-allow",
+    "incident_id": "INC-2026-1206-001",
+    "service": "cortensor-router",
+    "session_id": "ng-23951e1c9352",
+    "provider_mode": "local-wire:hallucinate_once",
+    "status": "completed",
+    "repaired_after_grounding": true,
+    "grounding": {
+      "passed": true,
+      "observed_evidence_ids": [
+        "EV-101",
+        "EV-102",
+        "EV-103",
+        "EV-104"
+      ],
+      "cited_evidence_ids": [
+        "EV-101",
+        "EV-102",
+        "EV-103",
+        "EV-104"
+      ],
+      "hallucinated_evidence_ids": [],
+      "missing_critical_evidence_ids": [],
+      "notes": [
+        "All cited evidence IDs verified against observed tool outputs."
+      ]
+    },
+    "triage": {
+      "incident_id": "INC-2026-1206-001",
+      "service": "cortensor-router",
+      "severity": "P1-CRITICAL",
+      "incident_signature": "cortensor-router:timeout-retry-storm-429-502",
+      "root_cause": "Aggressive 1500ms upstream timeout with 8 immediate retries (no backoff) triggered a 429 rate-limit storm and 502 session drops (EV-101, EV-102, EV-103, EV-104).",
+      "cited_evidence_ids": [
+        "EV-101",
+        "EV-102",
+        "EV-103",
+        "EV-104"
+      ],
+      "config_drifts": [
+        "timeout_ms too low (<5000ms)",
+        "circuit_breaker_enabled=false",
+        "healthcheck_interval_s=0 (disabled)",
+        "backoff_strategy=none"
+      ],
+      "recommended_actions": [
+        "Increase upstream timeout_ms from 1500ms to 15000ms and cap max_retries to 3.",
+        "Enable exponential backoff with jitter and activate circuit_breaker_enabled=true.",
+        "Enable periodic healthcheck_interval_s=30 and verify redacted [REDACTED] handling."
+      ],
+      "memory_match": false,
+      "confidence": 0.94
+    },
+    "review": {
+      "approved_for_staging": true,
+      "blast_radius": "LOW",
+      "rollback_verified": true,
+      "review_notes": "Remediation writes only to isolated remediations/ directory with automatic .bak backup and zero live process restarts."
+    },
+    "approval_decision": "allow_once",
+    "remediation_artifact_path": "remediations/inc-2026-1206-001-cortensor-router-remediation.md",
+    "result_id": "ffb3ac27e4e44c428229c86e4e13e54a",
+    "run_id": "553129323b7d4e059bb4e7ef2953944c",
+    "wire_requests_count": 23,
+    "memory_recalled": false,
+    "error_message": ""
+  },
+  "phase2_memory_recall": {
+    "request_id": "demo-phase2-memory-hit",
+    "incident_id": "INC-2026-1206-001",
+    "service": "cortensor-router",
+    "session_id": "ng-e6c39d4873c2",
+    "provider_mode": "local-wire:normal",
+    "status": "completed",
+    "repaired_after_grounding": false,
+    "grounding": {
+      "passed": true,
+      "observed_evidence_ids": [
+        "EV-101",
+        "EV-102",
+        "EV-103",
+        "EV-104"
+      ],
+      "cited_evidence_ids": [
+        "EV-101",
+        "EV-102",
+        "EV-103",
+        "EV-104"
+      ],
+      "hallucinated_evidence_ids": [],
+      "missing_critical_evidence_ids": [],
+      "notes": [
+        "All cited evidence IDs verified against observed tool outputs."
+      ]
+    },
+    "triage": {
+      "incident_id": "INC-2026-1206-001",
+      "service": "cortensor-router",
+      "severity": "P1-CRITICAL",
+      "incident_signature": "cortensor-router:timeout-retry-storm-429-502",
+      "root_cause": "Aggressive 1500ms upstream timeout with 8 immediate retries (no backoff) triggered a 429 rate-limit storm and 502 session drops (EV-101, EV-102, EV-103, EV-104).",
+      "cited_evidence_ids": [
+        "EV-101",
+        "EV-102",
+        "EV-103",
+        "EV-104"
+      ],
+      "config_drifts": [
+        "timeout_ms too low (<5000ms)",
+        "circuit_breaker_enabled=false",
+        "healthcheck_interval_s=0 (disabled)",
+        "backoff_strategy=none"
+      ],
+      "recommended_actions": [
+        "Increase upstream timeout_ms from 1500ms to 15000ms and cap max_retries to 3.",
+        "Enable exponential backoff with jitter and activate circuit_breaker_enabled=true.",
+        "Enable periodic healthcheck_interval_s=30 and verify redacted bearer key handling."
+      ],
+      "memory_match": true,
+      "confidence": 0.94
+    },
+    "review": {
+      "approved_for_staging": true,
+      "blast_radius": "LOW",
+      "rollback_verified": true,
+      "review_notes": "Remediation writes only to isolated remediations/ directory with automatic .bak backup and zero live process restarts."
+    },
+    "approval_decision": "allow_once",
+    "remediation_artifact_path": "remediations/inc-2026-1206-001-cortensor-router-remediation.md",
+    "result_id": "190810f583684287bbbcfb4084978a3e",
+    "run_id": "ffba4c95f78a4c5f953e8b559ffcbae4",
+    "wire_requests_count": 20,
+    "memory_recalled": true,
+    "error_message": ""
+  },
+  "phase3_deny_gate": {
+    "request_id": "demo-phase3-deny-gate",
+    "incident_id": "INC-2026-1206-002",
+    "service": "cortensord-miner",
+    "session_id": "ng-8562b51876a6",
+    "provider_mode": "local-wire:normal",
+    "status": "denied_write",
+    "repaired_after_grounding": false,
+    "grounding": {
+      "passed": true,
+      "observed_evidence_ids": [
+        "EV-201",
+        "EV-202",
+        "EV-203"
+      ],
+      "cited_evidence_ids": [
+        "EV-201",
+        "EV-202",
+        "EV-203"
+      ],
+      "hallucinated_evidence_ids": [],
+      "missing_critical_evidence_ids": [],
+      "notes": [
+        "All cited evidence IDs verified against observed tool outputs."
+      ]
+    },
+    "triage": {
+      "incident_id": "INC-2026-1206-002",
+      "service": "cortensord-miner",
+      "severity": "P1-CRITICAL",
+      "incident_signature": "cortensord-miner:poi-digest-mismatch-unpinned-quant",
+      "root_cause": "Unpinned model quantization and non-deterministic seed caused PoI quorum digest mismatch under 96% VRAM KV-cache eviction pressure (EV-201, EV-202, EV-203).",
+      "cited_evidence_ids": [
+        "EV-201",
+        "EV-202",
+        "EV-203"
+      ],
+      "config_drifts": [
+        "pinned_sha256 is empty",
+        "deterministic_seed=false"
+      ],
+      "recommended_actions": [
+        "Pin exact approved model artifact SHA-256 and enable deterministic_seed=true.",
+        "Reduce max_batch_tokens from 16384 to 8192 to eliminate KV-cache evictions."
+      ],
+      "memory_match": false,
+      "confidence": 0.94
+    },
+    "review": {
+      "approved_for_staging": true,
+      "blast_radius": "LOW",
+      "rollback_verified": true,
+      "review_notes": "Remediation writes only to isolated remediations/ directory with automatic .bak backup and zero live process restarts."
+    },
+    "approval_decision": "deny",
+    "remediation_artifact_path": null,
+    "result_id": "db0d19990cdb439cad755d88d67148ff",
+    "run_id": "f485c30f4a8f41ec83b1c9e14c8ec3cc",
+    "wire_requests_count": 15,
+    "memory_recalled": false,
+    "error_message": ""
+  },
+  "phase4_streamed_turn": {
+    "session_id": "ng-stream-session",
+    "chunk_count": 12,
+    "chunk_kinds": [
+      "final_text",
+      "status"
+    ],
+    "approvals_resolved": 0,
+    "final_text": "nodeguard: {\"approved_for_staging\": true, \"blast_radius\": \"LOW\", \"rollback_verified\": true, \"review_notes\": \"Remediation writes only to isolated remediations/ directory with automatic .bak backup and zero live process restarts.\"}"
+  }
+}

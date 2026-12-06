@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.env
+*.db
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.nodeguard_state/
+.openminion_tmp/
+runs/live_local_tmp/
